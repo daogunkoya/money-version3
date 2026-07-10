@@ -87,3 +87,75 @@ it('findCommission static method works correctly without using static $this', fu
     $resAuthenticated = Commission::findCommission(50);
     expect($resAuthenticated)->toBeNull(); // Since there is no commission for this specific user_id in DB, but it should not crash!
 });
+
+it('returns rates sorted by created_at desc in rate.index', function () {
+    $admin = User::factory()->create(['type' => 'admin']);
+    $this->actingAs($admin);
+
+    $currency = Currency::create([
+        'code' => 'USD',
+        'destination' => 'USA',
+        'income_category' => 'commission',
+        'status' => 1
+    ]);
+
+    $rateOld = Rate::create([
+        'rate' => '1.10',
+        'currency_id' => $currency->id,
+        'user_id' => 0,
+        'created_at' => now()->subDays(2)
+    ]);
+
+    $rateNew = Rate::create([
+        'rate' => '1.20',
+        'currency_id' => $currency->id,
+        'user_id' => 0,
+        'created_at' => now()
+    ]);
+
+    $response = $this->get(route('rate.index'));
+    $response->assertStatus(200);
+
+    $viewRates = $response->viewData('rates');
+    expect($viewRates->first()->id)->toBe($rateNew->id);
+    expect($viewRates->last()->id)->toBe($rateOld->id);
+});
+
+it('returns commissions sorted by created_at desc in commission.index', function () {
+    $admin = User::factory()->create(['type' => 'admin']);
+    $this->actingAs($admin);
+
+    $currency = Currency::create([
+        'code' => 'USD',
+        'destination' => 'USA',
+        'income_category' => 'commission',
+        'status' => 1
+    ]);
+
+    $commissionOld = Commission::create([
+        'start_from' => '0',
+        'end_at' => '100',
+        'value' => '5',
+        'agent_quota' => '50',
+        'user_id' => 0,
+        'currency_id' => $currency->id,
+        'created_at' => now()->subDays(2)
+    ]);
+
+    $commissionNew = Commission::create([
+        'start_from' => '0',
+        'end_at' => '100',
+        'value' => '10',
+        'agent_quota' => '50',
+        'user_id' => 0,
+        'currency_id' => $currency->id,
+        'created_at' => now()
+    ]);
+
+    $response = $this->get(route('commission.index'));
+    $response->assertStatus(200);
+
+    $viewCommissions = $response->viewData('commissions');
+    expect($viewCommissions->first()->id)->toBe($commissionNew->id);
+    expect($viewCommissions->last()->id)->toBe($commissionOld->id);
+});
