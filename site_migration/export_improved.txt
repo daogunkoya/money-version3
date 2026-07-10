@@ -1,0 +1,623 @@
+-- phpMyAdmin SQL Dump
+-- version 3.5.8.1
+-- http://www.phpmyadmin.net
+--
+-- Host: nittygritty4rex.co.uk.mysql:3306
+-- Generation Time: Dec 12, 2018 at 06:35 PM
+-- Server version: 10.1.30-MariaDB-1~xenial
+-- PHP Version: 5.4.45-0+deb7u13
+
+SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
+SET time_zone = "+00:00";
+
+--
+-- Database: `nittygritty4rex`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `authentication_log`
+--
+
+CREATE TABLE IF NOT EXISTS `authentication_log` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `authenticatable_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `authenticatable_id` bigint(20) unsigned NOT NULL,
+  `ip_address` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_agent` text COLLATE utf8mb4_unicode_ci,
+  `login_at` timestamp NULL DEFAULT NULL,
+  `logout_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `authentication_log_authenticatable_type_authenticatable_id_index` (`authenticatable_type`,`authenticatable_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_addresses`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_addresses` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) DEFAULT NULL,
+  `agent_customer_id` int(11) DEFAULT NULL,
+  `postcode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `town` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `county` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_agent_customers`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_agent_customers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `old_id` int(10) unsigned NOT NULL,
+  `agid` int(10) unsigned NOT NULL,
+  `agent_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  
+  `town` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `county` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `dob` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_id` int(11) NOT NULL DEFAULT '1',
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mobile` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_id` int(11) NOT NULL,
+  `photo_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `old_id` (`old_id`),
+  KEY `agid` (`agid`),
+KEY `agent_email`(`agent_email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_apis`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_apis` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `hash` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `key1` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `key2` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `key3` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `max_payment` double NOT NULL DEFAULT '0',
+  `status` int(11) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_banks`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_banks` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_commissions`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_commissions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL DEFAULT '0',
+  `currency_id` int(11) NOT NULL DEFAULT '1',
+  `start_from` double NOT NULL,
+  `end_at` double NOT NULL,
+  `value` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `agent_quota` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '50',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `commissions_user_id_index` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_currency`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_currency` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `origin` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `origin_symbol` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `destination` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `destination_symbol` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `income_category` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'commission',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=2 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_outstandings`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_outstandings` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `agid` int(11) NOT NULL,
+  `cid` int(11) NOT NULL,
+  `transaction_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `amount` double NOT NULL,
+  `agent_commission` double NOT NULL,
+  `manager_id` int(11) NOT NULL,
+  `admin_id` int(11) NOT NULL,
+  `transaction_paid` int(11) NOT NULL,
+  `commission_paid` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_payments`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_payments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `agid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `agent_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `manager_id` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_payment_id` int(191) NOT NULL DEFAULT '0',
+  `payment_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'transaction',
+  `amount` double NOT NULL,
+  `fully_paid` int(11) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `payments_fully_paid_index` (`fully_paid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_payment_managers`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_payment_managers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `manager_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'remittance',
+  `manager_name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `amount` double NOT NULL,
+  `balance` double NOT NULL,
+  `total` double NOT NULL,
+  `fully_paid` int(11) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_photos`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_photos` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `identity_proof` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_proof` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_rates`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_rates` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `rate` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `bou_rate` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `sold_rate` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `user_id` int(11) NOT NULL DEFAULT '0',
+  `currency_id` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `rates_user_id_index` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_receivers`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_receivers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `old_id_4cust` int(10) unsigned NOT NULL,
+  `old_id_4agent` int(10) unsigned NOT NULL,
+  `agid` int(10) unsigned NOT NULL,
+  `agcid` int(10) unsigned NOT NULL,
+  `cid` int(10) unsigned NOT NULL,
+  `type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `agent_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `agent_customer_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` int(10) unsigned NOT NULL,
+  `sender_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `transfer_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `identity_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bank` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `account_number` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `receivers_user_id_index` (`user_id`),
+  KEY `old_id_4cust` (`old_id_4cust`),
+  KEY `old_id_4agent` (`old_id_4agent`),
+  KEY `agid` (`agid`),
+  KEY `agent_email` (`agent_email`),
+    KEY `agent_customer_email` (`agent_customer_email`),
+KEY `customer_email` (`customer_email`),
+
+    KEY `agcid` (`agcid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_renewals`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_renewals` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'null',
+  `amount` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'null',
+  `next_payment` datetime NOT NULL,
+  `payment-mode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'null',
+  `completed` int(11) NOT NULL DEFAULT '0',
+  `status` int(11) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_roles`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_roles` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_role_user`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_role_user` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) unsigned NOT NULL,
+  `role_id` int(10) unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `role_user_user_id_index` (`user_id`),
+  KEY `role_user_role_id_index` (`role_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_setting_businesses`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_setting_businesses` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slogan` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abbreviation` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email2` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mobile` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `website` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `activity_notice` int(11) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_setting_transactions`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_setting_transactions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `two_copies` int(11) NOT NULL DEFAULT '0',
+  `allow_credit` int(11) NOT NULL DEFAULT '0',
+  `allow_calculator` int(11) NOT NULL DEFAULT '0',
+  `agentname_onreceipt` int(11) NOT NULL DEFAULT '0',
+  `cap_transaction` int(11) NOT NULL DEFAULT '0',
+  `max_transaction` double NOT NULL DEFAULT '1500',
+  `allow_sms` int(11) NOT NULL DEFAULT '0',
+  `sms_email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `sms_hash` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `allow_payment` int(11) DEFAULT NULL,
+  `max_payment` double DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_transactions`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_transactions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `agid` int(10) unsigned NOT NULL,
+  `agcid` int(10) unsigned NOT NULL,
+  `agcrid` int(10) unsigned NOT NULL,
+  `cid` int(10) unsigned NOT NULL,
+  `agent_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `agent_customer_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `receipt_number` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sender_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `receiver_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `receiver_phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `amount` double NOT NULL DEFAULT '0',
+  `commission` double NOT NULL,
+  `agent_commission` double NOT NULL,
+  `exchange_rate` double NOT NULL,
+  `currency_id` int(11) NOT NULL DEFAULT '1',
+  `currency_income` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'commission',
+  `bou_rate` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `sold_rate` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `status` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `note` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unavailable',
+  `agent_payment_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'none',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`),
+   KEY `agent_email` (`agent_email`),
+  KEY `agent_customer_email` (`agent_email`),
+  KEY `customer_email` (`customer_email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel_users`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel_users` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `old_id_agent` int(10) unsigned NOT NULL,
+  `old_id_customer` int(10) unsigned NOT NULL,
+  `address` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `town` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `county` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `dob` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_id` int(11) NOT NULL DEFAULT '1',
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mobile` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'customer',
+  `credit` double NOT NULL DEFAULT '0',
+  `password` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `photo_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `address_id` int(11) NOT NULL DEFAULT '0',
+  `is_active` int(11) NOT NULL DEFAULT '0',
+  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel__n2uk_banks`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel__n2uk_banks` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel__n2uk_customers`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel__n2uk_customers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `custid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `dob` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mobile` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel__n2uk_rates`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel__n2uk_rates` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `bou` double NOT NULL DEFAULT '0',
+  `sold` double NOT NULL DEFAULT '0',
+  `user_id` int(11) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `laravel_n2uk_rates_user_id_index` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel__n2uk_receivers`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel__n2uk_receivers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `custid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `sender_id` int(11) NOT NULL,
+  `fname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lname` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `transfer_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `identity_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uk_bank` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uk_account_no` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uk_sort_code` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ng_account_name` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ng_bank` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ng_account_no` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `laravel__n2uk_transactions`
+--
+
+CREATE TABLE IF NOT EXISTS `laravel__n2uk_transactions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `custid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `transfer_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sender_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `receiver_id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `amount_pounds` double NOT NULL,
+  `amount_naira` double NOT NULL,
+  `bou_rate` double NOT NULL,
+  `sold_rate` double NOT NULL,
+  `margin` double NOT NULL,
+  `note` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unavailable',
+  `status` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE IF NOT EXISTS `migrations` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  KEY `password_resets_email_index` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

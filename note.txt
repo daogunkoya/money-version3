@@ -1,0 +1,33 @@
+currency
+=====
+1. add user_id column
+ALTER TABLE `laravel_currency` ADD `user_id` INT NOT NULL AFTER `destination_symbol`;
+
+2. add column currency_id to rate  table
+
+ALTER TABLE `laravel_rates` ADD `currency_id` INT NOT NULL AFTER `user_id`;
+
+3.DROp nigeria_uk column from laravel_rate
+
+4. ALTER TABLE `laravel_currency` ADD `income_category` VARCHAR(191) NOT NULL DEFAULT 'commission' AFTER `user_id`;
+
+5. UPDATE laravel_rates SET column_id = 1
+
+6. RateRequest modified, remove nigeria_uk and and add currecy_id
+
+7.ALTER TABLE `laravel_rates` ADD 
+        `bou_rate` VARCHAR(191) NOT NULL DEFAULT '0' AFTER
+                         `rate`, ADD `sold_rate` VARCHAR(191) NOT NULL DEFAULT '0'
+                          AFTER `bou_rate`;
+8. rate model add to fillable sould and bou rate
+
+9.Laravel_commission add currecy_id
+
+10. add currency_id to laravel_agent_customer laravel_users
+    ALTER TABLE `laravel_agent_customers` ADD `currency_id` INT NOT NULL DEFAULT '1' AFTER `dob`;
+    ALTER TABLE `laravel_users` ADD `currency_id` INT NOT NULL DEFAULT '1' AFTER `dob`;
+
+11.ALTER TABLE `laravel_transactions` 
+        DROP `transfer_type`, DROP `bank`, DROP `account_number`, DROP `identity`;
+
+        12.  INSERT INTO laravel_outstandings(transaction_id,user_id,user_type) select id,user_id,type FROM laravel_transactions;

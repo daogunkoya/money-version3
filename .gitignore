@@ -1,0 +1,15 @@
+.DS_Store
+.git_corrupt
+node_modules/
+vendor/
+main/.env
+main/.env.*
+main/vendor/
+main/node_modules/
+main/bootstrap/cache/*.php
+main/storage/framework/cache/data/*
+main/storage/framework/sessions/*
+main/storage/framework/testing/*
+main/storage/framework/views/*
+main/storage/logs/*.log
+main/storage/*.key
