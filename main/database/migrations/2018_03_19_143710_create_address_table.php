@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateAddressTable extends Migration
 {
@@ -13,8 +13,10 @@ class CreateAddressTable extends Migration
      */
     public function up()
     {
-        Schema::create('addresses', function (Blueprint $table) {
+        Schema::create('laravel_addresses', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('user_id')->default('null');
+            $table->string('agent_customer_id')->default('null');
             $table->string('postcode');
             $table->string('town');
             $table->string('county');
@@ -31,6 +33,6 @@ class CreateAddressTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('address');
+        Schema::dropIfExists('laravel_address');
     }
 }

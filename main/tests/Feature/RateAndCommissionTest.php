@@ -1,0 +1,89 @@
+<?php
+
+use App\User;
+use App\Rate;
+use App\Commission;
+use App\Currency;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+it('can store a rate successfully with auto-incrementing ID', function () {
+    $admin = User::factory()->create(['type' => 'admin']);
+    $this->actingAs($admin);
+
+    $currency = Currency::create([
+        'code' => 'USD',
+        'destination' => 'USA',
+        'income_category' => 'commission',
+        'status' => 1
+    ]);
+
+    // Create first rate
+    $response = $this->post(route('rate.store'), [
+        'rate' => '1.25',
+        'currency_id' => $currency->id,
+        'user_id' => 0,
+    ]);
+
+    $response->assertRedirect(route('rate.index'));
+    
+    // Verify first rate in DB
+    $rate1 = Rate::first();
+    expect($rate1)->not->toBeNull();
+    expect($rate1->rate)->toBe('1.25');
+    
+    // Create second rate
+    $this->post(route('rate.store'), [
+        'rate' => '1.30',
+        'currency_id' => $currency->id,
+        'user_id' => 0,
+    ]);
+    
+    // Deleting the first rate to test the deletion + count + 1 bug scenario
+    $rate1->delete();
+    
+    // Create third rate
+    $response = $this->post(route('rate.store'), [
+        'rate' => '1.35',
+        'currency_id' => $currency->id,
+        'user_id' => 0,
+    ]);
+    
+    $response->assertRedirect(route('rate.index'));
+
+    // Check database has rates and does not crash with integrity violations
+    $rates = Rate::all();
+    expect($rates->count())->toBe(2);
+});
+
+it('findCommission static method works correctly without using static $this', function () {
+    $currency = Currency::create([
+        'code' => 'USD',
+        'destination' => 'USA',
+        'income_category' => 'commission',
+        'status' => 1
+    ]);
+
+    Commission::create([
+        'start_from' => '0',
+        'end_at' => '100',
+        'value' => '5',
+        'agent_quota' => '50',
+        'user_id' => 0,
+        'currency_id' => $currency->id,
+    ]);
+
+    // Unauthenticated findCommission
+    $res = Commission::findCommission(50);
+    expect($res)->not->toBeNull();
+    expect($res->value)->toBe('5');
+
+    // Authenticated findCommission
+    $user = User::factory()->create(['type' => 'customer']);
+    $this->actingAs($user);
+
+    // Should still work without throwing $this error
+    $resAuthenticated = Commission::findCommission(50);
+    expect($resAuthenticated)->toBeNull(); // Since there is no commission for this specific user_id in DB, but it should not crash!
+});

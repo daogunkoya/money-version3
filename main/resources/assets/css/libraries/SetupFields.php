@@ -1,19 +1,21 @@
 <?php
 
-class SetupFields{
-	
-	private $db;
-	
-	public function __construct(){
-	
-	$this->db= new Database;
-	}
-	
-	public function create(){
-		$DB_NAME=DB_NAME;
-		// create new column bank for agent_cust_receiver
-				$this->db->query(
-				"SET @preparedStatement2 =  (SELECT IF(
+class SetupFields
+{
+    private $db;
+
+    public function __construct()
+    {
+
+        $this->db = new Database();
+    }
+
+    public function create()
+    {
+        $DB_NAME = DB_NAME;
+        // create new column bank for agent_cust_receiver
+        $this->db->query(
+            "SET @preparedStatement2 =  (SELECT IF(
     (SELECT COUNT(*)
         FROM INFORMATION_SCHEMA.COLUMNS
         WHERE table_name = 'agent_cust_receiver'
@@ -26,15 +28,15 @@ class SetupFields{
 											PREPARE alterIfNotExists FROM @preparedStatement2;
 											EXECUTE alterIfNotExists;
 											DEALLOCATE PREPARE alterIfNotExist
-				");
-				
-$this->db->execute();				
-						
-    	
-				// create new column bank for receiver
-				
-				$this->db->query(
-				"SET @preparedStatement4 =  (SELECT IF(
+				"
+        );
+
+        $this->db->execute();
+
+        // create new column bank for receiver
+
+        $this->db->query(
+            "SET @preparedStatement4 =  (SELECT IF(
     (SELECT COUNT(*)
         FROM INFORMATION_SCHEMA.COLUMNS
         WHERE table_name = 'receiver'
@@ -47,15 +49,15 @@ $this->db->execute();
 											PREPARE alterIfNotExists FROM @preparedStatement4;
 											EXECUTE alterIfNotExists;
 											DEALLOCATE PREPARE alterIfNotExist
-				");
-		
-		$this->db->execute();
-		
-		
-		// create new column myPhoto for agent
-				
-				$this->db->query(
-				"SET @preparedStatement5 =  (SELECT IF(
+				"
+        );
+
+        $this->db->execute();
+
+        // create new column myPhoto for agent
+
+        $this->db->query(
+            "SET @preparedStatement5 =  (SELECT IF(
     (SELECT COUNT(*)
         FROM INFORMATION_SCHEMA.COLUMNS
         WHERE table_name = 'agent'
@@ -69,12 +71,13 @@ $this->db->execute();
 											PREPARE alterIfNotExists FROM @preparedStatement5;
 											EXECUTE alterIfNotExists;
 											DEALLOCATE PREPARE alterIfNotExist
-				");
-				
-					// create new column myPhoto for customer
-				
-				$this->db->query(
-				"SET @preparedStatement6 =  (SELECT IF(
+				"
+        );
+
+        // create new column myPhoto for customer
+
+        $this->db->query(
+            "SET @preparedStatement6 =  (SELECT IF(
     (SELECT COUNT(*)
         FROM INFORMATION_SCHEMA.COLUMNS
         WHERE table_name = 'new_customer'
@@ -88,18 +91,12 @@ $this->db->execute();
 											PREPARE alterIfNotExists FROM @preparedStatement6;
 											EXECUTE alterIfNotExists;
 											DEALLOCATE PREPARE alterIfNotExist
-				");
-		
-		$this->db->execute();
-			
-			
-				
-					return true;
-		
-	}
-	
-	
+				"
+        );
+
+        $this->db->execute();
+
+        return true;
+
+    }
 }
-
-
-?>

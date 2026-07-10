@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateCommissionsTable extends Migration
 {
@@ -13,9 +13,10 @@ class CreateCommissionsTable extends Migration
      */
     public function up()
     {
-        Schema::create('commissions', function (Blueprint $table) {
+        Schema::create('laravel_commissions', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->index()->default('0');
+            $table->integer('currency_id')->index()->default('1');
             $table->string('start_from');
             $table->string('end_at');
             $table->string('value');
@@ -31,6 +32,6 @@ class CreateCommissionsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('commissions');
+        Schema::dropIfExists('laravel_commissions');
     }
 }

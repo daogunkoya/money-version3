@@ -14,6 +14,8 @@
 $app = new Illuminate\Foundation\Application(
     realpath(__DIR__.'/../')
 );
+// $app->configure('cors');
+// $app->register(Barryvdh\Cors\ServiceProvider::class);
 
 /*
 |--------------------------------------------------------------------------

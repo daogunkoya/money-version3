@@ -11,7 +11,7 @@
 			<hr>
 				
 
-			{!! Form::model($transaction,['method'=>'PATCH', 'action'=> ['AgentTransactionsController@update',$transaction->id], 'files'=>true]) !!}
+			{!! Form::model($transaction,['method'=>'PATCH', 'action'=> ['TransactionsController@update',$transaction->id], 'files'=>true]) !!}
 		  
 		<div class="container">
 			
@@ -24,12 +24,12 @@
 					</div>
 					<div class="form-group form-group-sm">
 						{!! Form::label('Address', 'Address') !!}
-						{!! Form::text('address', $transaction->agentCustomer->address, ['class'=>'form-control','readonly'=>'readonly'])!!}
+						{!! Form::text('address', null, ['class'=>'form-control','readonly'=>'readonly'])!!}
 					</div>
 
 					<div class="form-group col-xs-6">
 						{!! Form::label('Postcode', 'Postcode') !!}
-						{!! Form::text('postcode', $transaction->agentCustomer->postcode, ['class'=>'form-control','readonly'=>'readonly'])!!}
+						{!! Form::text('postcode', null, ['class'=>'form-control','readonly'=>'readonly'])!!}
 					</div>
 					<div class="form-group col-xs-6">
 						{!! Form::label('Country', 'Country') !!}
@@ -37,7 +37,7 @@
 					</div>
 					<div class="form-group form-group-sm">
 						{!! Form::label('Phone', '') !!}
-						{!! Form::text('phone', $transaction->agentCustomer->phone, ['class'=>'form-control','readonly'=>'readonly'])!!}
+						{!! Form::text('phone', null, ['class'=>'form-control','readonly'=>'readonly'])!!}
 					</div>
 				</div>
 <!--Receiver-->	

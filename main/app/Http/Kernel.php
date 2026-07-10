@@ -18,6 +18,8 @@ class Kernel extends HttpKernel
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
         \App\Http\Middleware\TrimStrings::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
+        // \Fruitcake\Cors\HandleCors::class
+
     ];
 
     /**
@@ -34,7 +36,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            
+
         ],
 
         'api' => [
@@ -58,8 +60,14 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
+        'adminWithAgent' => \App\Http\Middleware\adminWithAgentMiddleware::class,
+        'adminWithCustomer' => \App\Http\Middleware\adminWithCustomerMiddleware::class,
+        'manager' => \App\Http\Middleware\ManagerMiddleware::class,
         'agent' => \App\Http\Middleware\AgentMiddleware::class,
         'customer' => \App\Http\Middleware\CustomerMiddleware::class,
         'isLogin' => \App\Http\Middleware\isLoginMiddleware::class,
+        'cors' => \App\Http\Middleware\Cors::class,
+        // 'HandleCors' => \Fruitcake\Cors\HandleCors::class,
+
     ];
 }

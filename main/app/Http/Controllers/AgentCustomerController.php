@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\AgentCustomer;
-use App\User;
 use App\Address;
-use App\Photo;
+use App\AgentCustomer;
+use App\Currency;
 use App\Http\Requests\AgentCustomerRequest;
-use Carbon\Carbon;
+use App\Photo;
+use App\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class AgentCustomerController extends Controller
 {
@@ -17,12 +20,29 @@ class AgentCustomerController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($id = null)
     {
         //
-        
-        $trans_result = AgentCustomer::where('user_id', '1')->take(10)->get();
-        return view('agent.customers.index',compact('trans_result'));
+        $id = isset($id) ? $id : Auth::id();
+
+        $senders = AgentCustomer::where('user_id', $id)->orderBy('created_at', 'DESC')->paginate('30');
+
+        return view('agent.customers.index', compact('senders'));
+    }
+
+    // Display a listing of the autocomplete request.
+
+    public function autocomplete(Request $request, $id, $value)
+    {
+            $value = trim($value);
+        return AgentCustomer::where('fname', 'like', '%' . $value . '%')
+            ->orwhere('lname', 'like', '%' . $value . '%')
+            ->orwhere('phone', 'like', '%' . $value . '%')
+            ->orwhere('mobile', 'like', '%' . $value . '%')
+            ->where('user_id', $id)
+            ->select(DB::raw("CONCAT(fname,'-',lname) AS value"), 'id')
+            ->orderBy('fname', 'ASC')
+            ->get();
     }
 
     /**
@@ -33,8 +53,9 @@ class AgentCustomerController extends Controller
     public function create()
     {
         //
-       
-        return view('agent.customers.create');
+        $currencies = Currency::whereStatus(1)->pluck('destination', 'id')->toArray();
+
+        return view('agent.customers.create', compact('currencies'));
     }
 
     /**
@@ -43,58 +64,50 @@ class AgentCustomerController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function checkemptyadress($input){
-             $input['number'] = $input['number'] ==""?"": $input['number'];
-            $input['address'] = $input['address'] ==""?$input['search']: $input['address'];
-            $input['town'] =   $input['town'] ==""?"": $input['town'];
-            $input['county'] = $input['county'] ==""?"": $input['county'];
-            $input['country'] = $input['country'] ==""?"": $input['country'];
-            $input['address'] =  $input['number']. " ".$input['address']. " ".$input['town']." ".$input['county']." ".$input['country'];
-            return $input;
 
-    }
-
-    public function ProcessPhoto($request){
-          if($file_identity = $request->file('identity_proof') || $file_address = $request->file('address_proof') ){  
-                if($file_identity = $request->file('identity_proof')){
-                       $identity_name = time().$file_identity->getClientOriginalName();
-                       $file_identity->move('images',$identity_name);
-                     }
-                if($file_address = $request->file('address_proof')){
-                       $address_name = time().$file_address->getClientOriginalName();
-                       $file_address->move('images',$address_name);
-                     }
-                     $identity_name= isset($identity_name)?$identity_name:"";
-                     $address_name= isset($address_name)?$address_name:"";
+    // set Attributes
 
 
-            $photo = Photo::create(['identity_proof'=>$identity_name,'address_proof'=>$address_name]);
-              $input['photo_id'] = $photo->id;
 
-                return $photo->id;
+    public function ProcessPhoto($request)
+    {
+        if ($file_identity = $request->file('identity_proof') || $file_address = $request->file('address_proof')) {
+            if ($file_identity = $request->file('identity_proof')) {
+                $identity_name = time() . $file_identity->getClientOriginalName();
+                $file_identity->move('images', $identity_name);
             }
+            if ($file_address = $request->file('address_proof')) {
+                $address_name = time() . $file_address->getClientOriginalName();
+                $file_address->move('images', $address_name);
+            }
+            $identity_name = isset($identity_name) ? $identity_name : '';
+            $address_name = isset($address_name) ? $address_name : '';
 
-           
+            $photo = Photo::create(['identity_proof' => $identity_name, 'address_proof' => $address_name]);
+            $input['photo_id'] = $photo->id;
+
+            return $photo->id;
+        }
     }
+
     public function store(AgentCustomerRequest $request)
     {
-           
-           //check for empty inputs
-            $input = $request->all();
-            $input['name']= $input['fname']." ".$input['lname'];
-            $input = $this->checkemptyadress($input);
-             
-            $input['photo_id'] = '1';
-            $user = User::findorfail(1);
-            
-            $address = Address::create($input);
 
-            $input['address_id'] = $address->id;
+        // 'user_id',
 
-            $user->agentcustomer()->create($input);
-            \Session::flash('message','Your new Customer sucessfully created');
-             return redirect('/');
+     
+$input = $request->only(['fname', 'lname', 'mname', 'lname', 'name', 'email', 'mobile', 'phone', 'dob', 'user_id', 'currency_id', 'address', 'postcode', 'title', 'photo_id', 'address_id']);
 
+        $input['name'] = trim("{$input['fname']} {$input['lname']}");
+
+        DB::transaction(function () use ($input, $request) {
+            $sender = AgentCustomer::create($input);
+            $sender->address()->create($request->only('address', 'number', 'town', 'county', 'country', 'postcode', 'search'));
+        });
+
+        \Session::flash('message', 'Your new Customer successfully created');
+
+        return redirect('/');
     }
 
     /**
@@ -105,7 +118,9 @@ class AgentCustomerController extends Controller
      */
     public function show($id)
     {
-        //
+        $senders = AgentCustomer::where('id', $id)->paginate('30');
+
+        return view('agent.customers.index', compact('senders'));
     }
 
     /**
@@ -114,14 +129,16 @@ class AgentCustomerController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id) 
+    public function edit($id)
     {
         //
-       
+
         $agentcustomer = AgentCustomer::findorfail($id);
         $address = $agentcustomer->address()->first();
-        return view('agent.customers.edit',compact('agentcustomer','address'));
-        
+
+        $currencies = Currency::whereStatus(1)->pluck('code', 'id')->toArray();
+
+        return view('agent.customers.edit', compact('agentcustomer', 'address', 'currencies'));
     }
 
     /**
@@ -133,22 +150,17 @@ class AgentCustomerController extends Controller
      */
     public function update(AgentCustomerRequest $request, $id)
     {
-        //
-            $input = $request->all();
-            $input = $this->checkemptyadress($input);
+        $input = $request->only('title', 'fname', 'lname', 'mobile', 'email', 'search');
 
-            if($file_identity = $request->file('identity_proof') || $file_address = $request->file('address_proof') ){ 
-                    $input['photo_id'] = $this->ProcessPhoto($request);
-                }
+        if ($request->hasFile('identity_proof') || $request->hasFile('address_proof')) {
+            $input['photo_id'] = $this->ProcessPhoto($request);
+        }
 
-            $agentcustomer = AgentCustomer::findorfail($id);
-             $user = User::findorfail(1);
-           Address::whereId($agentcustomer->address_id)->first()->update($input);
-            $user->agentcustomer()->whereId($id)->first()->update($input);
+        AgentCustomer::findOrFail($id)->update($input);
+        AgentCustomer::findOrFail($id)->address()->update($request->only('address', 'town', 'county', 'country', 'postcode'));
 
+        Session::flash('message', 'successfully updated');
 
-           // $agentcustomer->update($input);
-            \Session::flash('message','successfully updated');
         return redirect('/');
     }
 
@@ -160,10 +172,18 @@ class AgentCustomerController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        //
+
 
         AgentCustomer::findorfail($id)->delete();
-         \Session::flash('message','Successfully Deleted'); 
+        Session::flash('message', 'Successfully Deleted');
+
         return redirect('/');
+    }
+
+    public function listCustomers($id)
+    {
+        return response()->json(
+            AgentCustomer::whereUser_id($id)->select('id', 'name', 'fname', 'lname')->get()
+        );
     }
 }

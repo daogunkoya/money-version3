@@ -24,16 +24,20 @@ class ReceiverRequest extends FormRequest
     public function rules()
     {
         return [
-            'fname'=>'required',
-            'lname' => 'required'
+            'fname' => 'required',
+            'lname' => 'required',
+            'phone' => 'required',
+
         ];
     }
 
-     public function messages()
+    public function messages()
     {
         return [
-            'fname.required'=>'First name is required',
-            'lname.required' =>'last name is required'
+            'fname.required' => 'First name is required',
+            'lname.required' => 'last name is required',
+            'phone.required' => 'Phone is required',
+
         ];
     }
 }

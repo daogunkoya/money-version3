@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateAgentCustomerTable extends Migration
 {
@@ -13,11 +13,12 @@ class CreateAgentCustomerTable extends Migration
      */
     public function up()
     {
-        Schema::create('agent_customers', function (Blueprint $table) {
+        Schema::create('laravel_agent_customers', function (Blueprint $table) {
             $table->increments('id');
             $table->string('user_id');
+            $table->integer('currency_id')->index()->default('1');
             $table->string('title');
-             $table->string('name')->nullable();;
+            $table->string('name')->nullable();
             $table->string('fname');
             $table->string('mname');
             $table->string('lname');
@@ -40,6 +41,6 @@ class CreateAgentCustomerTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('agent_customer');
+        Schema::dropIfExists('laravel_agent_customer');
     }
 }

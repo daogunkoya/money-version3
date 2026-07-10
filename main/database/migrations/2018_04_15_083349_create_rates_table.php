@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateRatesTable extends Migration
 {
@@ -13,11 +13,13 @@ class CreateRatesTable extends Migration
      */
     public function up()
     {
-        Schema::create('rates', function (Blueprint $table) {
+        Schema::create('laravel_rates', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('rate');
-             $table->string('nigeria_uk');
+            $table->string('rate')->default('0');
+            $table->string('bou_rate')->default('0');
+            $table->string('sold_rate')->default('0');
             $table->integer('user_id')->index()->default('0');
+            $table->integer('currency_id')->index()->default('0');
             $table->timestamps();
         });
     }
@@ -29,6 +31,6 @@ class CreateRatesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('rates');
+        Schema::dropIfExists('laravel_rates');
     }
 }

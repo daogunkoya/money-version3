@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateReceiversTable extends Migration
 {
@@ -13,10 +13,10 @@ class CreateReceiversTable extends Migration
      */
     public function up()
     {
-        Schema::create('receivers', function (Blueprint $table) {
+        Schema::create('laravel_receivers', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->unsigned()->index();
-            $table->integer('agent_customer_id')->unsigned()->index();
+            $table->integer('sender_id')->unsigned()->index();
             $table->string('fname');
             $table->string('lname');
             $table->string('phone');
@@ -35,6 +35,6 @@ class CreateReceiversTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('receivers');
+        Schema::dropIfExists('laravel_receivers');
     }
 }
