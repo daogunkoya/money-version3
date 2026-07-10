@@ -179,3 +179,45 @@ it('returns commissions sorted by created_at desc in commission.index', function
     expect($viewCommissions->first()->id)->toBe($commissionNew->id);
     expect($viewCommissions->last()->id)->toBe($commissionOld->id);
 });
+
+it('returns user-specific rate via currency api if user_id is provided', function () {
+    $currency = Currency::create([
+        'code' => 'NGN',
+        'origin' => 'UK',
+        'origin_symbol' => '£',
+        'destination' => 'Nigeria',
+        'destination_symbol' => '₦',
+        'income_category' => 'commission',
+        'status' => 1
+    ]);
+
+    $agent = User::factory()->create(['type' => 'agent']);
+
+    // Default rate for everyone
+    $defaultRate = Rate::create([
+        'rate' => '500.00',
+        'bou_rate' => '480.00',
+        'sold_rate' => '490.00',
+        'currency_id' => $currency->id,
+        'user_id' => 0
+    ]);
+
+    // Custom rate for the agent
+    $customRate = Rate::create([
+        'rate' => '550.00',
+        'bou_rate' => '530.00',
+        'sold_rate' => '540.00',
+        'currency_id' => $currency->id,
+        'user_id' => $agent->id
+    ]);
+
+    // Test without user_id - should return default rate
+    $responseDefault = $this->get('/api/currency/' . $currency->id . '/rate');
+    $responseDefault->assertStatus(200);
+    expect($responseDefault->json('rate'))->toBe('500.00');
+
+    // Test with user_id - should return custom rate
+    $responseCustom = $this->get('/api/currency/' . $currency->id . '/rate?user_id=' . $agent->id);
+    $responseCustom->assertStatus(200);
+    expect($responseCustom->json('rate'))->toBe('550.00');
+});

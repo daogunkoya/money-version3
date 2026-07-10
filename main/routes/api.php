@@ -85,8 +85,12 @@ Route::resource('receivers', 'Api\ReceiversController', ['as' => 'api']);
 Route::get('{id}/{type}/receivers', 'Api\ReceiversController@index');
 
 Route::resource('rates', 'Api\RateController');
-Route::get('/currency/{currency_id}/rate', function ($currency_id) {
-    $user = new User();
+Route::get('/currency/{currency_id}/rate', function (Request $request, $currency_id) {
+    $userId = $request->query('user_id');
+    $user = $userId ? User::find($userId) : null;
+    if (! $user) {
+        $user = new User();
+    }
 
     return $user->rate($currency_id);
 });

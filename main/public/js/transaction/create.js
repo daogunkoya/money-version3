@@ -143,7 +143,7 @@ $(function(){
 	function fillRates(currency_id){
 		$.ajax({
 			type:'GET',
-				url:api_url + 'currency/'+ currency_id + '/rate',
+				url:api_url + 'currency/'+ currency_id + '/rate?user_id=' + user_id,
 				error:function(error){console.log(error)},
 				success:function(response){
 					$('#exchange_rate').val(response.rate)
