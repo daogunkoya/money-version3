@@ -69,9 +69,9 @@ it('test customer can not see all transactions', function () {
 
     it('creates a transaction via form POST wiithout card payment', function () {
 
-        $setting = Setting_transaction::factory()->create();
+        $setting = Setting_transaction::factory()->create(['cap_transaction' => 0, 'allow_credit' => 0]);
 
-        $agent = User::factory()->create(['type' => 'agent']);
+        $agent = User::factory()->create(['type' => 'agent', 'credit' => 999999, 'is_active' => 1]);
         $sender = AgentCustomer::factory()->create(['user_id' => $agent->id]);
         $receiver = Receiver::factory()->create(['user_id' => $agent->id, 'sender_id' => $sender->id]);
 
@@ -93,7 +93,6 @@ it('test customer can not see all transactions', function () {
        // dd($payload);
     
         $response = $this->post(route('transactions.store'), $payload);
-    
         $response->assertRedirect('/transactions');
     
        // Assert transaction created in DB

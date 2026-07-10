@@ -35,4 +35,17 @@ class AgentCustomerFactory extends Factory
             'photo_id' => $this->faker->unique()->randomNumber(),
         ];
     }
+
+    public function addAddress(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'address' => $this->faker->streetAddress(),
+            'number' => $this->faker->buildingNumber(),
+            'town' => $this->faker->city(),
+            'county' => $this->faker->state(),
+            'country' => 'UK',
+            'postcode' => $this->faker->postcode(),
+            'search' => '',
+        ]);
+    }
 }

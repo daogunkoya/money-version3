@@ -14,7 +14,10 @@ it('can store a rate successfully with auto-incrementing ID', function () {
 
     $currency = Currency::create([
         'code' => 'USD',
+        'origin' => 'UK',
+        'origin_symbol' => '£',
         'destination' => 'USA',
+        'destination_symbol' => '$',
         'income_category' => 'commission',
         'status' => 1
     ]);
@@ -60,7 +63,10 @@ it('can store a rate successfully with auto-incrementing ID', function () {
 it('findCommission static method works correctly without using static $this', function () {
     $currency = Currency::create([
         'code' => 'USD',
+        'origin' => 'UK',
+        'origin_symbol' => '£',
         'destination' => 'USA',
+        'destination_symbol' => '$',
         'income_category' => 'commission',
         'status' => 1
     ]);
@@ -94,7 +100,10 @@ it('returns rates sorted by created_at desc in rate.index', function () {
 
     $currency = Currency::create([
         'code' => 'USD',
+        'origin' => 'UK',
+        'origin_symbol' => '£',
         'destination' => 'USA',
+        'destination_symbol' => '$',
         'income_category' => 'commission',
         'status' => 1
     ]);
@@ -102,16 +111,20 @@ it('returns rates sorted by created_at desc in rate.index', function () {
     $rateOld = Rate::create([
         'rate' => '1.10',
         'currency_id' => $currency->id,
-        'user_id' => 0,
-        'created_at' => now()->subDays(2)
+        'user_id' => 0
     ]);
+    $rateOld->created_at = now()->subDays(2);
+    $rateOld->timestamps = false;
+    $rateOld->save();
 
     $rateNew = Rate::create([
         'rate' => '1.20',
         'currency_id' => $currency->id,
-        'user_id' => 0,
-        'created_at' => now()
+        'user_id' => 0
     ]);
+    $rateNew->created_at = now();
+    $rateNew->timestamps = false;
+    $rateNew->save();
 
     $response = $this->get(route('rate.index'));
     $response->assertStatus(200);
@@ -127,7 +140,10 @@ it('returns commissions sorted by created_at desc in commission.index', function
 
     $currency = Currency::create([
         'code' => 'USD',
+        'origin' => 'UK',
+        'origin_symbol' => '£',
         'destination' => 'USA',
+        'destination_symbol' => '$',
         'income_category' => 'commission',
         'status' => 1
     ]);
@@ -138,9 +154,11 @@ it('returns commissions sorted by created_at desc in commission.index', function
         'value' => '5',
         'agent_quota' => '50',
         'user_id' => 0,
-        'currency_id' => $currency->id,
-        'created_at' => now()->subDays(2)
+        'currency_id' => $currency->id
     ]);
+    $commissionOld->created_at = now()->subDays(2);
+    $commissionOld->timestamps = false;
+    $commissionOld->save();
 
     $commissionNew = Commission::create([
         'start_from' => '0',
@@ -148,9 +166,11 @@ it('returns commissions sorted by created_at desc in commission.index', function
         'value' => '10',
         'agent_quota' => '50',
         'user_id' => 0,
-        'currency_id' => $currency->id,
-        'created_at' => now()
+        'currency_id' => $currency->id
     ]);
+    $commissionNew->created_at = now();
+    $commissionNew->timestamps = false;
+    $commissionNew->save();
 
     $response = $this->get(route('commission.index'));
     $response->assertStatus(200);
